@@ -1,0 +1,17 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Dependencies whose post-install build scripts we explicitly allow to run.
+onlyBuiltDependencies:
+  - esbuild
+
+# Optional native add-ons we knowingly skip building. msgpackr-extract is a
+# performance accelerator pulled in transitively (msgpackr falls back to a pure
+# JS implementation when it is absent), so there is no need to compile it.
+ignoredBuiltDependencies:
+  - msgpackr-extract
+
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: false

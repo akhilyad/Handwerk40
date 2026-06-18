@@ -1,0 +1,33 @@
+{
+  "name": "handwerk40",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Handwerk40 — AI Trade Receptionist & Revenue Platform for German Handwerker",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:api": "pnpm --filter @handwerk40/api dev",
+    "dev:web": "pnpm --filter @handwerk40/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "test": "pnpm --filter @handwerk40/api test",
+    "db:migrate": "pnpm --filter @handwerk40/db migrate",
+    "db:seed": "pnpm --filter @handwerk40/api seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1",
+    "vitest": "^2.1.8"
+  }
+}

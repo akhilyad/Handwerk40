@@ -1,0 +1,32 @@
+# Optional production-like local stack (Postgres + Redis).
+# Not required for development — the app defaults to embedded PGlite + in-process
+# queue. Use this when you want to exercise the real Postgres/Redis paths:
+#   docker compose up -d
+#   DB_DRIVER=postgres REDIS_URL=redis://localhost:6379 pnpm dev
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: handwerk40
+    ports:
+      - '5432:5432'
+    volumes:
+      - handwerk40_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - handwerk40_redis:/data
+
+volumes:
+  handwerk40_pg:
+  handwerk40_redis:
